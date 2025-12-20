@@ -1,7 +1,9 @@
-import 'package:bloc_cubit_app/cubit/counter_cubit.dart';
-import 'package:bloc_cubit_app/cubit/counter_state.dart';
+import 'package:bloc_cubit_app/bloc/counter_bloc.dart';
+import 'package:bloc_cubit_app/bloc/counter_event.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+import 'bloc/counter_state_bloc.dart';
 
 void main() {
   runApp(const MyApp());
@@ -29,7 +31,7 @@ class MyHomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (BuildContext context) => CounterCubit(),
+      create: (BuildContext context) => CounterBloc(),
       child: Scaffold(
         appBar: AppBar(
           backgroundColor: Theme.of(context).colorScheme.inversePrimary,
@@ -40,8 +42,8 @@ class MyHomePage extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
               const Text('You have pushed the button this many times:'),
-              BlocBuilder<CounterCubit,CounterState>(
-                builder: (BuildContext context, CounterState state) {
+              BlocBuilder<CounterBloc,CounterStateBloc>(
+                builder: (BuildContext context, CounterStateBloc state) {
                   print('build child');
                   return Text(
                     state.count.toString(),
@@ -52,21 +54,21 @@ class MyHomePage extends StatelessWidget {
             ],
           ),
         ),
-        floatingActionButton: BlocBuilder<CounterCubit,CounterState>(
-          builder: (BuildContext context, CounterState state) {
+        floatingActionButton: BlocBuilder<CounterBloc,CounterStateBloc>(
+          builder: (BuildContext context, CounterStateBloc state) {
             return Column(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 FloatingActionButton(
                   onPressed: (){
-                    context.read<CounterCubit>().increment();
+                    context.read<CounterBloc>().add(IncrementEvent());
                   },
                   tooltip: 'Increment',
                   child: const Icon(Icons.add),
                 ),
                 FloatingActionButton(
                   onPressed: (){
-                    context.read<CounterCubit>().decrement();
+                    context.read<CounterBloc>().add(DecrementEvent());
                   },
                   tooltip: 'Decrement',
                   child: const Icon(Icons.remove),

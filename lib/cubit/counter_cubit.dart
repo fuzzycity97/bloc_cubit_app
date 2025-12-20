@@ -1,6 +1,6 @@
 import 'package:bloc/bloc.dart';
 
-import 'counter_state.dart';
+import 'counter_state_cubit.dart';
 
 
 class CounterCubit extends Cubit<CounterState> {
